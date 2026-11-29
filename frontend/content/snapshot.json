@@ -1,0 +1,427 @@
+{
+  "generatedAt": "2026-11-29T02:37:04.670Z",
+  "report": {
+    "status": "ran",
+    "reason": "round-complete",
+    "slot": "hero",
+    "variantIds": [
+      "cafa132eab60abd404a3e416dead4c76e091dc3ee1c6efed0c811f53e604e4c8",
+      "d93c8d679ce3c4c6f8aacb5d5b71fcbf4db3ac829080bbc3abdd1fb26565fb92",
+      "762b0e5322b1320bde96b3e94d1a141cb4677f78415cf9f98d2e0e2a8cced5ae"
+    ]
+  },
+  "events": [
+    {
+      "id": "e1fe3d9724e35bf9fe1e23a68264d9e286ed236e999bfda2b42429695ab44c6a",
+      "ts": "2026-11-29T02:37:04.654Z",
+      "kind": "loop.started",
+      "entityId": "hero",
+      "parentId": null,
+      "actor": "avi-worker",
+      "schemaVersion": 1,
+      "contentHash": "e1fe3d9724e35bf9fe1e23a68264d9e286ed236e999bfda2b42429695ab44c6a",
+      "provenance": {
+        "generator": "mock-generator",
+        "critic": "mock-critic",
+        "rulebook": "1.0.0"
+      },
+      "payload": {
+        "slot": "hero",
+        "generation": 1
+      }
+    },
+    {
+      "id": "61f4141ff99533f0aa67fd48a473cfac594f7759dc13df2ac0539820541f4516",
+      "ts": "2026-11-29T02:37:04.654Z",
+      "kind": "variant.generated",
+      "entityId": "cafa132eab60abd404a3e416dead4c76e091dc3ee1c6efed0c811f53e604e4c8",
+      "parentId": null,
+      "actor": "avi-worker",
+      "schemaVersion": 1,
+      "contentHash": "61f4141ff99533f0aa67fd48a473cfac594f7759dc13df2ac0539820541f4516",
+      "provenance": {
+        "generator": "mock-generator",
+        "critic": "mock-critic",
+        "rulebook": "1.0.0"
+      },
+      "payload": {
+        "slot": "hero",
+        "generation": 1,
+        "index": 0,
+        "recipe": {
+          "text": "ink",
+          "secondary": "hair",
+          "fontDisplay": "Bricolage Grotesque",
+          "fontData": "Azeret Mono",
+          "minFontPx": 18,
+          "headlineWeight": 400,
+          "icons": [],
+          "slot": "hero",
+          "layout": "stack",
+          "field": "paper-raised",
+          "mood": "idle",
+          "sticker": true,
+          "inkInset": false,
+          "headline": "I watch the market from a quiet chair.",
+          "body": "X is where the posts are. Phantom is where I act. The work between them is ranking.",
+          "chip": null,
+          "control": {
+            "label": "Watch how it works",
+            "fill": "coral",
+            "labelColor": "ink"
+          },
+          "radius": "md",
+          "motion": "ease-hero",
+          "motionTarget": "avi"
+        }
+      }
+    },
+    {
+      "id": "081a78c7f3e495912858214039537860f82128dd85acca97610be118812c727a",
+      "ts": "2026-11-29T02:37:04.654Z",
+      "kind": "variant.gated",
+      "entityId": "cafa132eab60abd404a3e416dead4c76e091dc3ee1c6efed0c811f53e604e4c8",
+      "parentId": null,
+      "actor": "referee",
+      "schemaVersion": 1,
+      "contentHash": "081a78c7f3e495912858214039537860f82128dd85acca97610be118812c727a",
+      "provenance": {
+        "generator": "mock-generator",
+        "critic": "mock-critic",
+        "rulebook": "1.0.0"
+      },
+      "payload": {
+        "pass": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "6b7bf5bb066e3b2ffc0ed182078d9f3c7b6192a20bcac9db7feaa2cebac91f9f",
+      "ts": "2026-11-29T02:37:04.654Z",
+      "kind": "variant.scored",
+      "entityId": "cafa132eab60abd404a3e416dead4c76e091dc3ee1c6efed0c811f53e604e4c8",
+      "parentId": null,
+      "actor": "mock-critic",
+      "schemaVersion": 1,
+      "contentHash": "6b7bf5bb066e3b2ffc0ed182078d9f3c7b6192a20bcac9db7feaa2cebac91f9f",
+      "provenance": {
+        "generator": "mock-generator",
+        "critic": "mock-critic",
+        "rulebook": "1.0.0"
+      },
+      "payload": {
+        "ruleScore": 9,
+        "novelty": 0.28000000000000014,
+        "nearCopy": false
+      }
+    },
+    {
+      "id": "a7e91b01b7c99076560aab38536a90137294833cf8750d26249bea48716d413a",
+      "ts": "2026-11-29T02:37:04.654Z",
+      "kind": "variant.generated",
+      "entityId": "d93c8d679ce3c4c6f8aacb5d5b71fcbf4db3ac829080bbc3abdd1fb26565fb92",
+      "parentId": null,
+      "actor": "avi-worker",
+      "schemaVersion": 1,
+      "contentHash": "a7e91b01b7c99076560aab38536a90137294833cf8750d26249bea48716d413a",
+      "provenance": {
+        "generator": "mock-generator",
+        "critic": "mock-critic",
+        "rulebook": "1.0.0"
+      },
+      "payload": {
+        "slot": "hero",
+        "generation": 1,
+        "index": 1,
+        "recipe": {
+          "text": "ink",
+          "secondary": "hair",
+          "fontDisplay": "Bricolage Grotesque",
+          "fontData": "Azeret Mono",
+          "minFontPx": 18,
+          "headlineWeight": 400,
+          "icons": [],
+          "slot": "hero",
+          "layout": "avi-right",
+          "field": "paper-sunken",
+          "mood": "idle",
+          "sticker": false,
+          "inkInset": false,
+          "headline": "I read X so you don't have to.",
+          "body": "I collect posts and market data, rank what is worth keeping, and act on Phantom. This page is the watch.",
+          "chip": null,
+          "control": {
+            "label": "Watch how it works",
+            "fill": "coral",
+            "labelColor": "ink"
+          },
+          "radius": "md",
+          "motion": "ease-hero",
+          "motionTarget": "avi"
+        }
+      }
+    },
+    {
+      "id": "b9501faefa91bccb2ebb7a241ce7e2e62277066e5c69cdaba22cfd058a373fd2",
+      "ts": "2026-11-29T02:37:04.654Z",
+      "kind": "variant.gated",
+      "entityId": "d93c8d679ce3c4c6f8aacb5d5b71fcbf4db3ac829080bbc3abdd1fb26565fb92",
+      "parentId": null,
+      "actor": "referee",
+      "schemaVersion": 1,
+      "contentHash": "b9501faefa91bccb2ebb7a241ce7e2e62277066e5c69cdaba22cfd058a373fd2",
+      "provenance": {
+        "generator": "mock-generator",
+        "critic": "mock-critic",
+        "rulebook": "1.0.0"
+      },
+      "payload": {
+        "pass": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "d3526a0f5624dea3d98c1e30d47ad53a747d6901aad0a0a7b393aeee54ee803c",
+      "ts": "2026-11-29T02:37:04.654Z",
+      "kind": "variant.scored",
+      "entityId": "d93c8d679ce3c4c6f8aacb5d5b71fcbf4db3ac829080bbc3abdd1fb26565fb92",
+      "parentId": null,
+      "actor": "mock-critic",
+      "schemaVersion": 1,
+      "contentHash": "d3526a0f5624dea3d98c1e30d47ad53a747d6901aad0a0a7b393aeee54ee803c",
+      "provenance": {
+        "generator": "mock-generator",
+        "critic": "mock-critic",
+        "rulebook": "1.0.0"
+      },
+      "payload": {
+        "ruleScore": null,
+        "novelty": 0.017292370176009375,
+        "nearCopy": true
+      }
+    },
+    {
+      "id": "5fbacbecb33fb2ff0b96f70c1e479fde428453370b35029ec8fc03eab9bd0867",
+      "ts": "2026-11-29T02:37:04.654Z",
+      "kind": "variant.generated",
+      "entityId": "762b0e5322b1320bde96b3e94d1a141cb4677f78415cf9f98d2e0e2a8cced5ae",
+      "parentId": null,
+      "actor": "avi-worker",
+      "schemaVersion": 1,
+      "contentHash": "5fbacbecb33fb2ff0b96f70c1e479fde428453370b35029ec8fc03eab9bd0867",
+      "provenance": {
+        "generator": "mock-generator",
+        "critic": "mock-critic",
+        "rulebook": "1.0.0"
+      },
+      "payload": {
+        "slot": "hero",
+        "generation": 1,
+        "index": 2,
+        "recipe": {
+          "text": "ink",
+          "secondary": "hair",
+          "fontDisplay": "Bricolage Grotesque",
+          "fontData": "Azeret Mono",
+          "minFontPx": 18,
+          "headlineWeight": 400,
+          "icons": [],
+          "slot": "hero",
+          "layout": "avi-right",
+          "field": "paper-sunken",
+          "mood": "idle",
+          "sticker": false,
+          "inkInset": false,
+          "headline": "I keep the loud part off this page.",
+          "body": "Posts arrive messy. I read them beside the market, then I rank what deserves a second look.",
+          "chip": null,
+          "control": {
+            "label": "Watch how it works",
+            "fill": "coral",
+            "labelColor": "ink"
+          },
+          "radius": "md",
+          "motion": "ease-hero",
+          "motionTarget": "avi"
+        }
+      }
+    },
+    {
+      "id": "9232ad2cc2fa48fbd4c6a6f3925740666ee03fea00e394e5f9ff2d73c737724a",
+      "ts": "2026-11-29T02:37:04.654Z",
+      "kind": "variant.gated",
+      "entityId": "762b0e5322b1320bde96b3e94d1a141cb4677f78415cf9f98d2e0e2a8cced5ae",
+      "parentId": null,
+      "actor": "referee",
+      "schemaVersion": 1,
+      "contentHash": "9232ad2cc2fa48fbd4c6a6f3925740666ee03fea00e394e5f9ff2d73c737724a",
+      "provenance": {
+        "generator": "mock-generator",
+        "critic": "mock-critic",
+        "rulebook": "1.0.0"
+      },
+      "payload": {
+        "pass": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "8a01826fa1ad1a8450da0574f6523fd2025ef3c2efe7c1957e58eac3396dddc1",
+      "ts": "2026-11-29T02:37:04.654Z",
+      "kind": "variant.scored",
+      "entityId": "762b0e5322b1320bde96b3e94d1a141cb4677f78415cf9f98d2e0e2a8cced5ae",
+      "parentId": null,
+      "actor": "mock-critic",
+      "schemaVersion": 1,
+      "contentHash": "8a01826fa1ad1a8450da0574f6523fd2025ef3c2efe7c1957e58eac3396dddc1",
+      "provenance": {
+        "generator": "mock-generator",
+        "critic": "mock-critic",
+        "rulebook": "1.0.0"
+      },
+      "payload": {
+        "ruleScore": 8.5,
+        "novelty": 0.2718543563054351,
+        "nearCopy": false
+      }
+    },
+    {
+      "id": "9daab94d0acb0df643178bf9190ba9c355464972c4aa4b30033484f30bce16ca",
+      "ts": "2026-11-29T02:37:04.654Z",
+      "kind": "loop.stopped",
+      "entityId": "hero",
+      "parentId": null,
+      "actor": "avi-worker",
+      "schemaVersion": 1,
+      "contentHash": "9daab94d0acb0df643178bf9190ba9c355464972c4aa4b30033484f30bce16ca",
+      "provenance": {
+        "generator": "mock-generator",
+        "critic": "mock-critic",
+        "rulebook": "1.0.0"
+      },
+      "payload": {
+        "reason": "round-complete",
+        "slot": "hero"
+      }
+    }
+  ],
+  "tree": [
+    {
+      "id": "trunk:hero",
+      "slot": "hero",
+      "generation": 0,
+      "parentId": null,
+      "promoted": true,
+      "ruleScore": null,
+      "novelty": null,
+      "field": "paper",
+      "headline": "I read X so you don't have to.",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "cafa132eab60abd404a3e416dead4c76e091dc3ee1c6efed0c811f53e604e4c8",
+      "slot": "hero",
+      "generation": 1,
+      "parentId": "trunk:hero",
+      "promoted": false,
+      "ruleScore": 9,
+      "novelty": 0.28000000000000014,
+      "field": "paper-raised",
+      "headline": "I watch the market from a quiet chair.",
+      "x": 210,
+      "y": 0
+    },
+    {
+      "id": "d93c8d679ce3c4c6f8aacb5d5b71fcbf4db3ac829080bbc3abdd1fb26565fb92",
+      "slot": "hero",
+      "generation": 1,
+      "parentId": "trunk:hero",
+      "promoted": false,
+      "ruleScore": null,
+      "novelty": 0.017292370176009375,
+      "field": "paper-sunken",
+      "headline": "I read X so you don't have to.",
+      "x": 1.2858791391047208e-14,
+      "y": 72
+    },
+    {
+      "id": "762b0e5322b1320bde96b3e94d1a141cb4677f78415cf9f98d2e0e2a8cced5ae",
+      "slot": "hero",
+      "generation": 1,
+      "parentId": "trunk:hero",
+      "promoted": false,
+      "ruleScore": 8.5,
+      "novelty": 0.2718543563054351,
+      "field": "paper-sunken",
+      "headline": "I keep the loud part off this page.",
+      "x": -210,
+      "y": 8.817456953860943e-15
+    },
+    {
+      "id": "trunk:beat-collect",
+      "slot": "beat-collect",
+      "generation": 0,
+      "parentId": null,
+      "promoted": true,
+      "ruleScore": null,
+      "novelty": null,
+      "field": "teal-tint",
+      "headline": "I read the posts and the prices together.",
+      "x": 0,
+      "y": 168
+    },
+    {
+      "id": "trunk:beat-analyze",
+      "slot": "beat-analyze",
+      "generation": 0,
+      "parentId": null,
+      "promoted": true,
+      "ruleScore": null,
+      "novelty": null,
+      "field": "brown-tint",
+      "headline": "I turn what I read into numbers.",
+      "x": 0,
+      "y": 336
+    },
+    {
+      "id": "trunk:beat-trade",
+      "slot": "beat-trade",
+      "generation": 0,
+      "parentId": null,
+      "promoted": true,
+      "ruleScore": null,
+      "novelty": null,
+      "field": "coral-tint",
+      "headline": "I act on Phantom when a rank is worth it.",
+      "x": 0,
+      "y": 504
+    },
+    {
+      "id": "trunk:beat-watch",
+      "slot": "beat-watch",
+      "generation": 0,
+      "parentId": null,
+      "promoted": true,
+      "ruleScore": null,
+      "novelty": null,
+      "field": "lens",
+      "headline": "I stay with the record.",
+      "x": 0,
+      "y": 672
+    },
+    {
+      "id": "trunk:closer",
+      "slot": "closer",
+      "generation": 0,
+      "parentId": null,
+      "promoted": true,
+      "ruleScore": null,
+      "novelty": null,
+      "field": "paper",
+      "headline": "Avinash built me.",
+      "x": 0,
+      "y": 840
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+variantsPerRound: 3
+maxRoundsPerSlot: 4
+plateauEpsilon: 0.2
+plateauRounds: 2
+maxGateFailures: 3
+noveltyMinDistance: 0.08
+maxVariantsPerDay: 12
+scoreThreshold: 8
