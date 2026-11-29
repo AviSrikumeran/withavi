@@ -51,9 +51,6 @@ importers:
 
   frontend:
     dependencies:
-      '@withavi/backend':
-        specifier: workspace:*
-        version: link:../backend
       '@withavi/shared':
         specifier: workspace:*
         version: link:../shared

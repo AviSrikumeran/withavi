@@ -7,7 +7,7 @@ Public showcase of Avi, and a supervised generator-critic loop. Read this, then 
 - `PRINCIPLES.md` wins on process. `docs/DESIGN_RULES.md` wins on visual design. The critic reads the rulebook.
 - `docs/DESIGN.md` is the Google DESIGN.md token file. Tokens: `shared/tokens.css`, `shared/tokens.json`.
 - `docs/README.md` indexes the docs. `docs/research/README.md` indexes the research.
-- `frontend/` is the Next.js site (Vercel root: `frontend`). `backend/` is the Effect runner. `shared/` is the one schema.
+- `frontend/` is the Next.js site (static export, GitHub Pages). `backend/` is the Effect runner. `shared/` is the one schema.
 - `loop/program.md` is the only steering file. `loop/budget.yml` is the referee. A generator must not edit either.
 - `backlog/tasks/` is the board. `docs/LOG.md` is the one-line history. `vault/` is the Obsidian vault.
 

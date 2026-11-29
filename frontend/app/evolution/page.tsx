@@ -1,8 +1,7 @@
 import { defaultRecipes, tokens, treeNodes } from "@withavi/shared";
 import { Nav } from "@/components/nav";
+import { withBase } from "@/lib/base-path";
 import { loadState } from "@/lib/archive";
-
-export const dynamic = "force-dynamic";
 
 const fill: Record<string, string> = Object.fromEntries(
   Object.entries(tokens.colors).map(([name, value]) => [name, value.hex]),
@@ -41,7 +40,7 @@ export default async function EvolutionPage() {
             );
           })}
           {nodes.map((node) => (
-            <a key={node.id} href={`/lab/${node.slot}/${encodeURIComponent(node.id)}`}>
+            <a key={node.id} href={withBase(`/lab/${node.slot}/${encodeURIComponent(node.id)}/`)}>
               <g transform={`translate(${node.x + 300} ${node.y})`}>
                 <rect width="160" height="72" rx="16" fill={fill[node.field] ?? "#FFF6E8"} stroke="#321600" />
                 <text x="12" y="28" fill="#1C1400" fontSize="14">{node.slot}</text>

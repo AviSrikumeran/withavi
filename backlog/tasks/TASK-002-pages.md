@@ -13,17 +13,17 @@ Publish the showcase as a static export on GitHub Pages. `withavi.com` is served
 
 ## Acceptance criteria
 
-- [ ] `pnpm build`, `pnpm typecheck`, and `pnpm test` pass
-- [ ] `frontend/out` is a static export with no server routes
-- [ ] Pages workflow uses configure-pages, upload-pages-artifact, and deploy-pages
-- [ ] `docs/pages.md` lists the source setting and the DNS records
-- [ ] No secrets in git
+- [x] `pnpm build`, `pnpm typecheck`, and `pnpm test` pass
+- [x] `frontend/out` is a static export with no server routes
+- [x] Pages workflow uses configure-pages, upload-pages-artifact, and deploy-pages
+- [x] `docs/pages.md` lists the source setting and the DNS records
+- [x] No secrets in git
 
 ## Handoff
 
-Done:
-Not done: the export, the workflow, and the DNS note.
-Files:
-How verified:
-Gotchas:
-Next: make the site static, then add the workflow.
+Done: static export, Pages workflow, `BASE_PATH`, `docs/pages.md`. No `CNAME` file.
+Not done: Avi enables Pages and DNS. The lab POST is not on the site.
+Files: frontend, `.github/workflows/pages.yml`, `docs/pages.md`, README, AGENTS, backlog.
+How verified: `pnpm test`, typecheck, build. Chrome clicked home, evolution, lab, and a variant at `/` and `/withavi/`.
+Gotchas: re-run `pages` after saving the custom domain. `configure-pages` fails until Pages is enabled.
+Next: Avi merges, sets Source to GitHub Actions, then DNS in `docs/pages.md`.

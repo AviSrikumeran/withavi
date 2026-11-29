@@ -1,5 +1,5 @@
 # @withavi/web
 
-The showcase. `pnpm dev` from the repo root starts it.
+The showcase. `pnpm dev` from the repo root starts it. `pnpm --filter @withavi/web build` writes `out/`.
 
-Vercel: set the project root directory to `frontend`. No cron. The loop runs from `backend/` on a command, or from the manual `design-loop` GitHub Action.
+GitHub Pages publishes that folder. Steps for Avi are in `docs/pages.md`. The loop runs from `backend/` on a command, or from the manual `design-loop` GitHub Action.

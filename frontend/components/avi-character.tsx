@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useState } from "react";
 import type { Recipe } from "@withavi/shared";
+import { withBase } from "@/lib/base-path";
 
 const FLOAT = { type: "spring" as const, stiffness: 80, damping: 18, mass: 0.3 };
 const WAVE = { type: "spring" as const, stiffness: 160, damping: 15, mass: 0.7 };
@@ -89,7 +90,7 @@ export function AviCharacter({ recipe, hero = false }: { recipe: Recipe; hero?: 
     return (
       <figure className="avi-frame avi-poster">
         <img
-          src="/avi-pfp.png"
+          src={withBase("/avi-pfp.png")}
           width={520}
           height={520}
           alt="Avi, still, in a coral hoodie and round teal glasses"
