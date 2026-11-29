@@ -8,22 +8,9 @@ export function PickForm({ variantId }: { variantId: string }) {
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [message, setMessage] = useState("");
 
-  async function send(vote: "yes" | "no") {
-    setStatus("saving");
-    setMessage("");
-    const response = await fetch("/api/lab/feedback", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ variantId, vote, reason, secret }),
-    });
-    const body = (await response.json()) as { error?: string };
-    if (!response.ok) {
-      setStatus("error");
-      setMessage(body.error ?? "The archive did not take that.");
-      return;
-    }
-    setStatus("saved");
-    setMessage(vote === "yes" ? "Kept. The next round will see it." : "Set aside.");
+  function send(_vote: "yes" | "no") {
+    setStatus("error");
+    setMessage("The public page cannot write.");
   }
 
   return (
@@ -32,6 +19,7 @@ export function PickForm({ variantId }: { variantId: string }) {
         event.preventDefault();
       }}
     >
+      <input type="hidden" name="variantId" value={variantId} />
       <label>
         One line on why
         <input value={reason} onChange={(event) => setReason(event.target.value)} maxLength={200} />

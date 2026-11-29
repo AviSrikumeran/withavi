@@ -8,7 +8,7 @@ Avi speaks in the first person. The hero line is "I read X so you don't have to.
 
 | Path | What it is |
 | --- | --- |
-| `frontend/` | Next.js site. Vercel root directory is `frontend`. It reads results. It does not run the loop. |
+| `frontend/` | Next.js static site. GitHub Pages publishes `frontend/out`. It reads results. It does not run the loop. |
 | `backend/` | Effect pipeline: generate, hard checks, critic, archive, vault links. |
 | `shared/` | The one schema, tokens, and hard checks. |
 | `docs/DESIGN_RULES.md` | Visual source of truth. The critic reads it. |
@@ -33,9 +33,9 @@ pnpm --filter @withavi/web build
 
 `pnpm cycle` runs one supervised round with the mock models when no gateway key is in use. Pass `--live` only when you are watching, and only with `GENERATOR_MODEL` and `CRITIC_MODEL` set to two different ids. There is no overnight schedule.
 
-## Vercel
+## Pages
 
-Create a project from this repo. Set the root directory to `frontend`. The install still runs from the repo root because this is a pnpm workspace. Do not add a Cron Job. The loop is not a Hobby function.
+GitHub Pages publishes the static export. Avi's steps are in [docs/pages.md](docs/pages.md). Do not add a Cron Job. The loop is not part of the site.
 
 ## Environment
 
@@ -52,7 +52,7 @@ Copy `.env.example`. Never commit real values.
 | `LAB_SECRET` | Lab yes/no writes |
 | `ARCHIVE_DIR` | Local file log. Defaults to `data/archive` |
 
-Without Supabase, the site renders `frontend/content/snapshot.json` from the last local cycle. Lab writes need the secret and, on Vercel, the service role key.
+The published site is the snapshot baked at build time from `frontend/content/snapshot.json`. Lab writes are not on the static site. They need the backend runner, `LAB_SECRET`, and the archive.
 
 ## Archive
 

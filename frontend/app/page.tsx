@@ -3,8 +3,6 @@ import { Nav } from "@/components/nav";
 import { RecipeView } from "@/components/recipe-view";
 import { loadState } from "@/lib/archive";
 
-export const dynamic = "force-dynamic";
-
 const beats: Recipe["slot"][] = ["beat-collect", "beat-analyze", "beat-trade", "beat-watch"];
 
 export default async function HomePage() {

@@ -2,7 +2,15 @@ import { notFound } from "next/navigation";
 import { RecipeView } from "@/components/recipe-view";
 import { loadState } from "@/lib/archive";
 
-export const dynamic = "force-dynamic";
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  const { state } = await loadState();
+  return state.variants.map((variant) => ({
+    slot: variant.slot,
+    variantId: variant.id,
+  }));
+}
 
 export default async function VariantPage({
   params,

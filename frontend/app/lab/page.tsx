@@ -1,8 +1,7 @@
+import Link from "next/link";
 import { Nav } from "@/components/nav";
 import { PickForm } from "@/components/pick-form";
 import { loadState } from "@/lib/archive";
-
-export const dynamic = "force-dynamic";
 
 export default async function LabPage() {
   const { state } = await loadState();
@@ -24,7 +23,7 @@ export default async function LabPage() {
               {variant.promoted ? " · live" : ""}
               {variant.pick ? ` · ${variant.pick.vote}: ${variant.pick.reason}` : ""}
             </p>
-            <p><a href={`/lab/${variant.slot}/${encodeURIComponent(variant.id)}`}>Open this variant</a></p>
+            <p><Link href={`/lab/${variant.slot}/${variant.id}`}>Open this variant</Link></p>
             <PickForm variantId={variant.id} />
           </article>
         ))}
