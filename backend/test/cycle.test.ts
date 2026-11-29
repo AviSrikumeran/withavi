@@ -14,7 +14,7 @@ import {
   unmappedMachineLines,
 } from "@withavi/shared";
 import { parseBudget } from "../src/budget";
-import { critique } from "../src/critic";
+import { critique, flatVerdict } from "../src/critic";
 import { runCycle } from "../src/cycle";
 import { mockRecipes } from "../src/generate";
 import { recordPick } from "../src/picks";
@@ -93,7 +93,7 @@ test("the critic does not grade a hard failure", async () => {
     generate: () => [{ ...defaultRecipes.hero, headline: "Supercharge the desk." }],
     critique: () => {
       calls += 1;
-      return { score: 10, notes: [] };
+      return flatVerdict("x", 10);
     },
   }).pipe(Effect.provide(memoryLayer())));
   assert.equal(calls, 0);
@@ -138,7 +138,7 @@ test("a clearly better variant can enter the trunk", async () => {
         body: "I still read the posts. I still rank them. I still act on Phantom.",
         layout: "avi-right",
       }],
-      critique: (recipe) => ({ score: recipe.headline.includes("quiet win") ? 10 : 2, notes: [] }),
+      critique: (recipe) => flatVerdict("x", recipe.headline.includes("quiet win") ? 10 : 2),
     });
     const store = yield* EventStore;
     return project(yield* store.list);
@@ -179,7 +179,7 @@ test("flat scores plateau before the round cap", async () => {
           body: `${line[1]} Round ${round}, card ${index}.`,
         }));
       },
-      critique: () => ({ score: 7, notes: [] }),
+      critique: () => flatVerdict("beat-collect", 7),
     };
     const first = yield* runCycle(flat);
     const second = yield* runCycle(flat);
@@ -246,11 +246,30 @@ test("the critic scores the taste rules", () => {
     headline: "Get started with a purple neon memphis chart.",
     control: null,
   }, tasteRules);
-  assert.ok(calm.notes.includes("trio"));
-  assert.ok(loud.notes.includes("cta"));
-  assert.ok(loud.notes.includes("off-palette"));
-  assert.ok(loud.score < calm.score);
+  assert.ok(calm.rule_hits.includes("trio"));
+  assert.ok(loud.rule_hits.includes("cta"));
+  assert.ok(loud.rule_hits.includes("off-palette"));
+  assert.ok(loud.scores.brand < calm.scores.brand);
   assert.ok(tasteRules.some((rule) => rule.includes("Corporate Memphis")));
+});
+
+test("a critic reply that fails the schema is task.failed", async () => {
+  const events = await Effect.runPromise(Effect.gen(function* () {
+    yield* runCycle({
+      ...baseDeps,
+      generate: () => [{
+        ...defaultRecipes.hero,
+        layout: "stack",
+        headline: "I file the loud posts on a quiet shelf.",
+        body: "Prices sit next to the words until both are dull enough to rank.",
+      }],
+      critique: () => ({ score: 9, notes: ["not a verdict"] }),
+    });
+    const store = yield* EventStore;
+    return yield* store.list;
+  }).pipe(Effect.provide(memoryLayer())));
+  assert.ok(events.some((event) => event.kind === "task.failed"));
+  assert.equal(project(events).trunkIds.hero, undefined);
 });
 
 test("related links stay at five or fewer", () => {

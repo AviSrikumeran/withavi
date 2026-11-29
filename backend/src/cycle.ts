@@ -1,4 +1,5 @@
-import { Data, Effect } from "effect";
+import { Data, Effect, Either } from "effect";
+import { decodeCriticVerdict } from "@withavi/schema";
 import {
   checkRecipe,
   contentHash,
@@ -42,7 +43,7 @@ export type CycleDeps = {
   readonly critique: (
     recipe: Recipe,
     tasteItems: readonly string[],
-  ) => { score: number; notes: string[] } | Promise<{ score: number; notes: string[] }>;
+  ) => unknown | Promise<unknown>;
 };
 
 const stopped = (
@@ -159,15 +160,37 @@ export const runCycle = (deps: CycleDeps) =>
         continue;
       }
       const rubric = [...tasteRules, ...deps.rulebook.tasteLines];
-      const judged = yield* Effect.promise(async () => deps.critique(recipe, rubric));
-      yield* store.append(scored(entityId, deps, provenance, judged.score, novelty, false));
-      if (!best || judged.score > best.score) best = { id: entityId, score: judged.score };
+      const raw = yield* Effect.promise(async () => deps.critique(recipe, rubric));
+      const decoded = decodeCriticVerdict(raw);
+      if (Either.isLeft(decoded)) {
+        yield* store.append(makeEvent({
+          kind: "task.failed",
+          entityId,
+          parentId: null,
+          actor: deps.criticModel,
+          ts: deps.now.toISOString(),
+          provenance,
+          payload: { reason: "critic verdict failed schema", variantId: entityId },
+        }));
+        continue;
+      }
+      const scores = decoded.right.scores;
+      const ruleScore = (scores.brand + scores.novelty + scores.a11y + scores.motion) / 4;
+      yield* store.append(scored(entityId, deps, provenance, ruleScore, novelty, false));
+      if (!best || ruleScore > best.score) best = { id: entityId, score: ruleScore };
     }
 
     if (best && best.score >= deps.budget.scoreThreshold) {
-      const incumbentScore = (yield* Effect.promise(async () =>
+      const incumbentRaw = yield* Effect.promise(async () =>
         deps.critique(incumbent, [...tasteRules, ...deps.rulebook.tasteLines]),
-      )).score;
+      );
+      const incumbentDecoded = decodeCriticVerdict(incumbentRaw);
+      const incumbentScore = Either.isRight(incumbentDecoded)
+        ? (incumbentDecoded.right.scores.brand
+          + incumbentDecoded.right.scores.novelty
+          + incumbentDecoded.right.scores.a11y
+          + incumbentDecoded.right.scores.motion) / 4
+        : 0;
       if (best.score > incumbentScore + deps.budget.plateauEpsilon) {
         yield* store.append(promotedEvent(best.id, slot, deps, provenance));
       }

@@ -1,4 +1,5 @@
 import type { Recipe } from "@withavi/shared";
+import type { CriticVerdict } from "@withavi/schema";
 import { tasteRules } from "./taste";
 
 export const CRITIC_MODEL = "mock-critic";
@@ -6,16 +7,17 @@ export const CRITIC_MODEL = "mock-critic";
 const cta = /\b(get started|sign up|signup|download)\b/i;
 const offPalette = /\b(purple|neon|memphis|indigo|violet)\b|red\/green|profit and loss/i;
 
-/** Deterministic stand-in for the other model. It does not share code with the generator. */
-export function critique(recipe: Recipe, tasteItems: readonly string[]): { score: number; notes: string[] } {
+function clamp(score: number): number {
+  return Math.max(0, Math.min(10, Math.round(score)));
+}
+
+/** Deterministic stand-in. The cycle still decodes this object as CriticVerdict. */
+export function critique(recipe: Recipe, tasteItems: readonly string[]): CriticVerdict {
   let score = 6;
-  const notes: string[] = [];
+  const hits: string[] = [];
   const copy = [recipe.headline, recipe.body, recipe.control?.label ?? ""].join(" ");
   const rubric = tasteItems.join("\n");
-  if (/^I\b/.test(recipe.headline)) {
-    score += 1.5;
-    notes.push("first person");
-  }
+  if (/^I\b/.test(recipe.headline)) score += 1.5;
   if (!recipe.headline.includes("!")) score += 0.5;
   if (recipe.body.length >= 40 && recipe.body.length <= 280) score += 0.5;
   if (recipe.slot.startsWith("beat-") && recipe.field !== "paper") score += 0.5;
@@ -23,23 +25,35 @@ export function critique(recipe: Recipe, tasteItems: readonly string[]): { score
   if (recipe.sticker && recipe.slot !== "hero") score -= 0.5;
   if (rubric.includes("Coral, teal, and warm brown")) {
     score += 0.5;
-    notes.push("trio");
+    hits.push("trio");
   }
   if (cta.test(copy)) {
     score -= 4;
-    notes.push("cta");
+    hits.push("cta");
   }
   if (offPalette.test(copy)) {
     score -= 3;
-    notes.push("off-palette");
+    hits.push("off-palette");
   }
-  if (tasteItems.length < 5) {
-    score -= 2;
-    notes.push("rubric missing");
-  } else {
-    notes.push(`rubric:${tasteItems.length}`);
-  }
-  return { score: Math.round(Math.max(0, Math.min(10, score)) * 10) / 10, notes };
+  const brand = clamp(score);
+  return {
+    variant_id: recipe.slot,
+    scores: { brand, novelty: brand, a11y: brand, motion: brand },
+    rule_hits: hits,
+    verdict: brand >= 8 ? "keep" : "drop",
+    reason: (hits.join(", ") || "scored").slice(0, 200),
+  };
+}
+
+export function flatVerdict(variantId: string, score: number): CriticVerdict {
+  const n = clamp(score);
+  return {
+    variant_id: variantId,
+    scores: { brand: n, novelty: n, a11y: n, motion: n },
+    rule_hits: [],
+    verdict: n >= 8 ? "keep" : "drop",
+    reason: "scored",
+  };
 }
 
 export { tasteRules };

@@ -1,7 +1,7 @@
 ---
 title: "Small-model design loop: which Qwen, does 'small + more data' hold, and how to retrain the loop"
 date: 2026-11-28
-summary: "Qwen3.5-9B is real (Feb 2026) but no longer the newest Qwen; the 2026 design-RL work uses Qwen3.8-27B. Small models win on narrow, checkable jobs (fault-finding critic, component-to-code in your own system), not on taste or novelty, which need a strong teacher plus your human picks. Includes the retraining recipe, compute prices, X queries, and an under-1-hour first step."
+summary: "Qwen3.5-9B is real but the 2026 design-RL notes train Qwen3.8-27B. Small models fit narrow checks, not taste, which stays with a teacher and with Avi."
 status: research
 author: Grok Bot for Avinash Sri-Kumeran
 related:

@@ -44,3 +44,20 @@ Events are immutable and idempotent on a content hash. Raw X post text is reject
 Avi speaks in the first person. Hero line: "I read X so you don't have to." Bricolage Grotesque for text, Azeret Mono for data. No signup, download, or product call to action.
 
 Env names live in `.env.example`. Never commit secrets.
+
+## Docs and output style
+1. All docs and reports: ADHD style (github.com/ayghri/i-have-adhd). Lead with the action. Number steps. Max 5 items per list. No preamble, recap or closers.
+2. Every doc starts with frontmatter: title, date (YYYY-MM-DD), summary (≤2 sentences).
+3. Token budgets: root AGENTS.md ≤100 lines; folder AGENTS.md ≤40 lines; task file ≤400 tokens; handoff ≤150; PR body ≤300; research doc ≤4,000 with "Do this first" ≤150; chat report ≤120 words.
+4. Concrete over vague: numbers, paths, commands, minutes. Mark guesses as ESTIMATE.
+5. Cite sources as markdown links. Unverified claims are labelled UNVERIFIED.
+6. Machine outputs (critic verdicts, plans, scores) are strict JSON matching a schema in packages/schema. No prose around them.
+7. Schemas live in Effect Schema; generate JSON Schema from them; decode every model reply. A decode failure is task.failed, never a silent retry.
+8. Agent tool work is a typed task DAG: {id, tool, args, deps, key}. key = sha256(tool+args+model+rulebook_version). Reuse any task.done with the same key.
+9. Logs: one JSON event per line, using the events envelope (id ulid, ts, kind, entity_id, parent_id, actor, schema_version, content_hash, provenance, payload).
+10. Human log: one line per task transition in docs/LOG.md: "## [YYYY-MM-DD] agent | task-id | ≤80-char summary".
+11. Prompts: stable text first (rules, tokens, schema), changing input last, so the prompt cache hits.
+12. Shell output goes through rtk. Never paste full logs; paste the first failing line plus the path.
+13. Write the least code that works (Ponytail ladder). Never trim validation, errors or a11y.
+14. CI docs-lint enforces budgets 1–3 and links 5. Over budget = fail.
+

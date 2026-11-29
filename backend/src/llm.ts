@@ -61,11 +61,13 @@ export async function liveCritique(recipe: RecipeT, tasteItems: readonly string[
     throw new ModelError("Critic model must differ from the generator");
   }
   const text = await Effect.runPromise(completeText(model, [
-    "Score this recipe from 0 to 10 against the taste lines. Reply JSON {\"score\": number}.",
+    "Reply with one JSON object only. Keys: variant_id, scores.brand, scores.novelty, scores.a11y, scores.motion (integers 0-10), rule_hits, verdict (keep|drop|ask_avi), reason (max 200 chars).",
     tasteItems.join("\n"),
     JSON.stringify(recipe),
   ].join("\n")));
-  const parsed = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) as { score?: number };
-  const score = typeof parsed.score === "number" ? parsed.score : 0;
-  return { score, notes: ["gateway"] };
+  try {
+    return JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)) as unknown;
+  } catch {
+    return text;
+  }
 }

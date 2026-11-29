@@ -71,6 +71,7 @@ export const eventKinds = [
   "variant.picked",
   "x_post.ingested",
   "note.related",
+  "task.failed",
 ] as const;
 
 export const EventKind = Schema.Literal(...eventKinds);

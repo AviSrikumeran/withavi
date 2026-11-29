@@ -1,7 +1,7 @@
 ---
 title: "Front-end data pipeline: collect, filter, organize, correlate, feed the loop, monitor (plus buy list)"
 date: 2026-11-28
-summary: "One pipeline for design references, X, video, docs and HF data, built as the front-end trial run of the Granite data concept. Supabase Postgres + pgvector holds the events and links, Cloudflare R2 holds the blobs, ClickHouse waits until there is a reason. The X API is pay-per-use only ($0.005 per post read). Total spend is about $26/month at the start and $51/month once Supabase Pro is needed. Ponytail is DietrichGebert/ponytail."
+summary: "Supabase events plus pgvector and R2 blobs are the later design-data store. X content is for retrieval and scores only, never a training set."
 status: research
 author: Grok Bot for Avinash Sri-Kumeran
 related: [../../PRINCIPLES.md, ../DESIGN_RULES.md, slm-design-loop.md, architecture.md, generative-system.md, agent-playbook.md]
