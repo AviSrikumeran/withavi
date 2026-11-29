@@ -1,0 +1,309 @@
+/*
+ * WithAvi.com design tokens v1.0.0
+ * Source of truth: docs/DESIGN_RULES.md
+ * Generated companion: shared/tokens.json
+ * Updated 2026-11-28 (America/Chicago)
+ *
+ * Do not invent new hex values, typefaces, radii, or motion curves.
+ * If a new design needs a value that is not here, stop and amend the rulebook with Avi,
+ * or derive it only by the mixing rules already named in DESIGN_RULES.md.
+ */
+
+/* Families are loaded by next/font in frontend/ (self-hosted OFL). Do not add a second Google Fonts import. */
+
+:root {
+  /* ----- Color ----- */
+  --avi-color-paper: #FFF6E8;
+  --avi-color-paper-rgb: 255, 246, 232;
+  --avi-color-paper-raised: #FFFBF3;
+  --avi-color-paper-raised-rgb: 255, 251, 243;
+  --avi-color-paper-sunken: #FFF0D8;
+  --avi-color-paper-sunken-rgb: 255, 240, 216;
+  --avi-color-lens: #F1DAAE;
+  --avi-color-lens-rgb: 241, 218, 174;
+  --avi-color-lens-deep: #F7E7CB;
+  --avi-color-lens-deep-rgb: 247, 231, 203;
+  --avi-color-ink: #1C1400;
+  --avi-color-ink-rgb: 28, 20, 0;
+  --avi-color-ink-soft: #321600;
+  --avi-color-ink-soft-rgb: 50, 22, 0;
+  --avi-color-hair: #382D17;
+  --avi-color-hair-rgb: 56, 45, 23;
+  --avi-color-skin: #AB6626;
+  --avi-color-skin-rgb: 171, 102, 38;
+  --avi-color-teal: #556D59;
+  --avi-color-teal-rgb: 85, 109, 89;
+  --avi-color-teal-tint: #E7E1D3;
+  --avi-color-teal-tint-rgb: 231, 225, 211;
+  --avi-color-teal-hover: #4F6552;
+  --avi-color-teal-hover-rgb: 79, 101, 82;
+  --avi-color-coral: #F05454;
+  --avi-color-coral-rgb: 240, 84, 84;
+  --avi-color-coral-shadow: #EA5653;
+  --avi-color-coral-shadow-rgb: 234, 86, 83;
+  --avi-color-coral-hover: #E75151;
+  --avi-color-coral-hover-rgb: 231, 81, 81;
+  --avi-color-coral-tint: #FCDFD3;
+  --avi-color-coral-tint-rgb: 252, 223, 211;
+  --avi-color-brown-tint: #F0E0D0;
+  --avi-color-brown-tint-rgb: 240, 224, 208;
+  --avi-color-hair-tint: #EBE2D5;
+  --avi-color-hair-tint-rgb: 235, 226, 213;
+  --avi-color-mouth: #D6581C;
+  --avi-color-mouth-rgb: 214, 88, 28;
+
+  /* ----- Type ----- */
+  --avi-font-display: var(--font-bricolage, "Bricolage Grotesque"), sans-serif;
+  --avi-font-body: var(--font-bricolage, "Bricolage Grotesque"), sans-serif;
+  --avi-font-mono: var(--font-azeret, "Azeret Mono"), ui-monospace, monospace;
+  --avi-opsz-display: 96;
+  --avi-opsz-title: 72;
+  --avi-opsz-body: 14;
+  --avi-wdth: 100;
+  --avi-weight-regular: 400;
+  --avi-tracking-display: -0.025em;
+  --avi-tracking-title: -0.02em;
+  --avi-tracking-body: 0;
+  --avi-measure-min: 45ch;
+  --avi-measure-max: 80ch;
+  --avi-size-min: 13px;
+
+  --avi-text-display-xl-size: 150px;
+  --avi-text-display-xl-leading: 0.9;
+  --avi-text-display-xl-tracking: -0.025em;
+  --avi-text-display-xl-weight: 400;
+  --avi-text-display-xl-opsz: 96;
+  --avi-text-display-l-size: 96px;
+  --avi-text-display-l-leading: 1.1;
+  --avi-text-display-l-tracking: -0.025em;
+  --avi-text-display-l-weight: 400;
+  --avi-text-display-l-opsz: 96;
+  --avi-text-display-m-size: 64px;
+  --avi-text-display-m-leading: 1.0;
+  --avi-text-display-m-tracking: -0.025em;
+  --avi-text-display-m-weight: 400;
+  --avi-text-display-m-opsz: 96;
+  --avi-text-title-size: 40px;
+  --avi-text-title-leading: 1.2;
+  --avi-text-title-tracking: -0.02em;
+  --avi-text-title-weight: 400;
+  --avi-text-title-opsz: 72;
+  --avi-text-title-sm-size: 32px;
+  --avi-text-title-sm-leading: 1.2;
+  --avi-text-title-sm-tracking: -0.015em;
+  --avi-text-title-sm-weight: 400;
+  --avi-text-title-sm-opsz: 48;
+  --avi-text-lead-size: 24px;
+  --avi-text-lead-leading: 1.35;
+  --avi-text-lead-tracking: 0;
+  --avi-text-lead-weight: 400;
+  --avi-text-lead-opsz: 24;
+  --avi-text-body-size: 20px;
+  --avi-text-body-leading: 1.45;
+  --avi-text-body-tracking: 0;
+  --avi-text-body-weight: 400;
+  --avi-text-body-opsz: 14;
+  --avi-text-body-sm-size: 18px;
+  --avi-text-body-sm-leading: 1.45;
+  --avi-text-body-sm-tracking: 0;
+  --avi-text-body-sm-weight: 400;
+  --avi-text-body-sm-opsz: 14;
+  --avi-text-caption-size: 15px;
+  --avi-text-caption-leading: 1.45;
+  --avi-text-caption-tracking: 0;
+  --avi-text-caption-weight: 400;
+  --avi-text-caption-opsz: 14;
+  --avi-text-micro-size: 13px;
+  --avi-text-micro-leading: 1.4;
+  --avi-text-micro-tracking: 0.01em;
+  --avi-text-micro-weight: 400;
+  --avi-text-micro-opsz: 12;
+
+  /* ----- Radii ----- */
+  --avi-radius-xs: 8px;
+  --avi-radius-sm: 12px;
+  --avi-radius-md: 16px;
+  --avi-radius-lg: 24px;
+  --avi-radius-xl: 32px;
+  --avi-radius-pill: 9999px;
+
+  /* ----- Spacing ----- */
+  --avi-space-2xs: 4px;
+  --avi-space-xs: 8px;
+  --avi-space-sm: 12px;
+  --avi-space-md: 16px;
+  --avi-space-lg: 24px;
+  --avi-space-xl: 32px;
+  --avi-space-2xl: 48px;
+  --avi-space-3xl: 64px;
+  --avi-space-4xl: 96px;
+  --avi-space-5xl: 128px;
+  --avi-space-storyPadTop: 168px;
+  --avi-layout-sticky-top: 104px;
+  --avi-layout-content-max: 1120px;
+  --avi-layout-gutter: 48px;
+  --avi-layout-gutter-mobile: 20px;
+  --avi-touch-min: 44px;
+
+  /* ----- Stroke (mascot values at 400px artboard; scale with --avi-mascot-artboard) ----- */
+  --avi-mascot-artboard: 400px;
+  --avi-stroke-character: 4px;
+  --avi-stroke-hair: 3px;
+  --avi-stroke-fine: 3px;
+  --avi-stroke-glasses-ink: 3px;
+  --avi-stroke-glasses-teal: 6px;
+  --avi-stroke-icon-24: 2px;
+  --avi-stroke-icon-32: 2.5px;
+  --avi-stroke-sticker-em: 0.08em;
+  --avi-stroke-join: round;
+  --avi-stroke-cap: round;
+
+  /* ----- Shadow ----- */
+  --avi-shadow-float: 0 -3px 40px rgba(28, 20, 0, 0.08), 0 2px 10px rgba(28, 20, 0, 0.07);
+  --avi-shadow-press: 0 1px 4px rgba(28, 20, 0, 0.10);
+  --avi-shadow-none: none;
+
+  /* ----- Motion ----- */
+  --avi-spring-character-stiffness: 160;
+  --avi-spring-character-damping: 15;
+  --avi-spring-character-mass: 0.7;
+  --avi-spring-character-soft-stiffness: 100;
+  --avi-spring-character-soft-damping: 15;
+  --avi-spring-character-float-stiffness: 80;
+  --avi-spring-character-float-damping: 18;
+  --avi-spring-character-float-mass: 0.3;
+  --avi-spring-character-pop-stiffness: 300;
+  --avi-spring-character-pop-damping: 20;
+  --avi-spring-scroll-glue-stiffness: 600;
+  --avi-spring-scroll-glue-damping: 75;
+  --avi-spring-scroll-glue-mass: 0.5;
+  --avi-spring-line-stiffness: 50;
+  --avi-spring-line-damping: 10;
+  --avi-ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --avi-ease-ui-duration: 400ms;
+  --avi-ease-ui-short: cubic-bezier(0.25, 1, 0.5, 1);
+  --avi-ease-ui-short-duration: 150ms;
+  --avi-ease-ui-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --avi-ease-hero: cubic-bezier(0.65, 0, 0.35, 1);
+  --avi-ease-hero-duration: 1400ms;
+  --avi-ease-hero-delay: 300ms;
+  --avi-motion-reduced-duration: 250ms;
+}
+
+/* Tablet typography */
+@media (max-width: 1279px) {
+  :root {
+    --avi-text-display-xl-size: 110px;
+    --avi-text-display-xl-leading: 0.95;
+    --avi-text-display-xl-tracking: -0.025em;
+    --avi-text-display-l-size: 72px;
+    --avi-text-display-l-leading: 1.1;
+    --avi-text-display-l-tracking: -0.025em;
+    --avi-text-display-m-size: 48px;
+    --avi-text-display-m-leading: 1.05;
+    --avi-text-display-m-tracking: -0.02em;
+    --avi-text-title-size: 32px;
+    --avi-text-title-leading: 1.2;
+    --avi-text-title-tracking: -0.015em;
+    --avi-text-title-sm-size: 28px;
+    --avi-text-title-sm-leading: 1.25;
+    --avi-text-title-sm-tracking: -0.01em;
+    --avi-text-lead-size: 22px;
+    --avi-text-lead-leading: 1.35;
+    --avi-text-lead-tracking: 0;
+    --avi-text-body-size: 18px;
+    --avi-text-body-leading: 1.45;
+    --avi-text-body-tracking: 0;
+    --avi-text-body-sm-size: 16px;
+    --avi-text-body-sm-leading: 1.45;
+    --avi-text-body-sm-tracking: 0;
+    --avi-text-caption-size: 14px;
+    --avi-text-caption-leading: 1.45;
+    --avi-text-caption-tracking: 0;
+    --avi-text-micro-size: 13px;
+    --avi-text-micro-leading: 1.4;
+    --avi-text-micro-tracking: 0.01em;
+  }
+}
+
+/* Mobile typography and gutters */
+@media (max-width: 767px) {
+  :root {
+    --avi-layout-gutter: var(--avi-layout-gutter-mobile);
+    --avi-text-display-xl-size: 48px;
+    --avi-text-display-xl-leading: 1.05;
+    --avi-text-display-xl-tracking: -0.02em;
+    --avi-text-display-l-size: 36px;
+    --avi-text-display-l-leading: 1.1;
+    --avi-text-display-l-tracking: -0.02em;
+    --avi-text-display-m-size: 32px;
+    --avi-text-display-m-leading: 1.15;
+    --avi-text-display-m-tracking: -0.015em;
+    --avi-text-title-size: 28px;
+    --avi-text-title-leading: 1.2;
+    --avi-text-title-tracking: -0.01em;
+    --avi-text-title-sm-size: 24px;
+    --avi-text-title-sm-leading: 1.25;
+    --avi-text-title-sm-tracking: 0;
+    --avi-text-lead-size: 20px;
+    --avi-text-lead-leading: 1.35;
+    --avi-text-lead-tracking: 0;
+    --avi-text-body-size: 17px;
+    --avi-text-body-leading: 1.5;
+    --avi-text-body-tracking: 0;
+    --avi-text-body-sm-size: 16px;
+    --avi-text-body-sm-leading: 1.5;
+    --avi-text-body-sm-tracking: 0;
+    --avi-text-caption-size: 14px;
+    --avi-text-caption-leading: 1.45;
+    --avi-text-caption-tracking: 0;
+    --avi-text-micro-size: 13px;
+    --avi-text-micro-leading: 1.4;
+    --avi-text-micro-tracking: 0.01em;
+  }
+}
+
+/* Reduced motion: agents must also swap JS springs to a fade. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --avi-ease-ui-duration: var(--avi-motion-reduced-duration);
+    --avi-ease-ui-short-duration: var(--avi-motion-reduced-duration);
+    --avi-ease-hero-duration: var(--avi-motion-reduced-duration);
+    --avi-ease-hero-delay: 0ms;
+  }
+}
+
+/* Base type helpers. A document may opt into these; they are not a full reset. */
+html {
+  background: var(--avi-color-paper);
+  color: var(--avi-color-ink);
+}
+body {
+  font-family: var(--avi-font-body);
+  font-weight: var(--avi-weight-regular);
+  font-size: var(--avi-text-body-size);
+  line-height: var(--avi-text-body-leading);
+  letter-spacing: var(--avi-text-body-tracking);
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" var(--avi-opsz-body), "wdth" var(--avi-wdth);
+  background: var(--avi-color-paper);
+  color: var(--avi-color-ink);
+}
+h1, h2, h3, h4 {
+  font-family: var(--avi-font-display);
+  font-weight: var(--avi-weight-regular);
+  text-transform: none;
+  font-variation-settings: "opsz" var(--avi-opsz-display), "wdth" var(--avi-wdth);
+}
+code, kbd, samp, .avi-data {
+  font-family: var(--avi-font-mono);
+  font-weight: 400;
+  font-size: var(--avi-text-caption-size);
+}
+a {
+  color: var(--avi-color-teal);
+}
+:focus-visible {
+  outline: 3px solid var(--avi-color-teal);
+  outline-offset: 3px;
+}
