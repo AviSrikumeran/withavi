@@ -1,7 +1,7 @@
 ---
 title: AI slop never-do blacklist
 date: 2026-11-28
-summary: Merged pre-ship blacklist of unexamined AI-UI defaults. A tell is the bundle, not any single rounded card. WithAvi's outlined character and coral/teal/brown palette are choices, not slop.
+summary: Merged pre-ship blacklist of unexamined AI-UI defaults. WithAvi's outlined character and coral/teal/brown palette are choices, not slop.
 status: reference
 ---
 

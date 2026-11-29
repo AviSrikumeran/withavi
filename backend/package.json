@@ -17,6 +17,7 @@
   "dependencies": {
     "@ai-sdk/gateway": "^2.0.0",
     "@supabase/supabase-js": "^2.86.0",
+    "@withavi/schema": "workspace:*",
     "@withavi/shared": "workspace:*",
     "ai": "^5.0.0",
     "effect": "^3.13.0",
