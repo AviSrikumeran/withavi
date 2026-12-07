@@ -12,10 +12,10 @@ const field: Record<Recipe["field"], string> = {
 };
 
 const beatNumber: Partial<Record<Recipe["slot"], string>> = {
-  "beat-collect": "1",
-  "beat-analyze": "2",
-  "beat-trade": "3",
-  "beat-watch": "4",
+  "beat-collect": "01",
+  "beat-analyze": "02",
+  "beat-trade": "03",
+  "beat-watch": "04",
 };
 
 export function RecipeView({ recipe, isolated = false }: { recipe: Recipe; isolated?: boolean }) {
@@ -26,10 +26,13 @@ export function RecipeView({ recipe, isolated = false }: { recipe: Recipe; isola
     </div>
   );
   const copy = (
-    <div>
+    <div className={hero ? "hero-copy" : undefined}>
+      {hero ? <p className="brand-mark">WithAvi</p> : null}
       {beatNumber[recipe.slot] ? <p className="beat-index">{beatNumber[recipe.slot]}</p> : null}
       {hero ? (
         <h1 id="hero-title" className={recipe.sticker ? "sticker" : undefined}>{recipe.headline}</h1>
+      ) : recipe.slot === "closer" ? (
+        <h2 id="closer-title">{recipe.headline}</h2>
       ) : (
         <h2>{recipe.headline}</h2>
       )}
@@ -49,6 +52,13 @@ export function RecipeView({ recipe, isolated = false }: { recipe: Recipe; isola
           <p>Phantom. One ticket, then back to the record.</p>
         </div>
       ) : null}
+      {recipe.slot === "closer" ? (
+        <p className="closer-links">
+          <a href="https://x.com/avisrikumeran">Avinash on X</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://github.com/AviSrikumeran/withavi">Code on GitHub</a>
+        </p>
+      ) : null}
     </div>
   );
   const className = `story-grid ${recipe.layout}`;
@@ -56,11 +66,19 @@ export function RecipeView({ recipe, isolated = false }: { recipe: Recipe; isola
     return (
       <section className={`hero ${recipe.layout}`} aria-labelledby="hero-title">
         {pose}
-        <div>{copy}</div>
+        {copy}
       </section>
     );
   }
-  if (recipe.slot === "closer" || isolated) {
+  if (recipe.slot === "closer") {
+    return (
+      <div className={`closer-grid ${recipe.layout}`}>
+        {pose}
+        {copy}
+      </div>
+    );
+  }
+  if (isolated) {
     return (
       <section className={className} style={{ background: field[recipe.field] }}>
         {pose}

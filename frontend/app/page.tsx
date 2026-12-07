@@ -19,14 +19,18 @@ export default async function HomePage() {
             <RecipeView key={slot} recipe={recipe(slot)} />
           ))}
         </div>
-        <section className="closer">
+        <section className="closer" aria-labelledby="closer-title">
           <RecipeView recipe={recipe("closer")} />
-          <p className="measure">
-            <a href="https://x.com/avisrikumeran">Avinash on X</a>
-          </p>
         </section>
       </main>
-      <footer className="site-footer">WithAvi. A private project, shown in public.</footer>
+      <footer className="site-footer">
+        <p>WithAvi. A private project, shown in public.</p>
+        <p className="footer-links">
+          <a href="/evolution">Evolution</a>
+          <span aria-hidden="true"> · </span>
+          <a href="/lab">Lab</a>
+        </p>
+      </footer>
     </>
   );
 }

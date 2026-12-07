@@ -99,6 +99,7 @@ export function AviCharacter({ recipe, hero = false }: { recipe: Recipe; hero?: 
     );
   }
 
+
   const reading = mood === "reading";
   const thinking = mood === "thinking";
   const pupilX = reading ? 10 : thinking ? -6 : 0;
@@ -142,7 +143,6 @@ export function AviCharacter({ recipe, hero = false }: { recipe: Recipe; hero?: 
           <Mouth mood={mood} />
         </motion.g>
       </svg>
-      <figcaption className="placeholder">Layered drawing. A Rive file comes later.</figcaption>
     </figure>
   );
 }

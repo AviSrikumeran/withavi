@@ -17,7 +17,7 @@ const mono = Azeret_Mono({
 
 export const metadata = {
   title: "WithAvi",
-  description: "I read X so you don't have to. A calm watch of Avi at work.",
+  description: "I read X so you don't have to. Avi watches the feed and the market for Avinash.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
